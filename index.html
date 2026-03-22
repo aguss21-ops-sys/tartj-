@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 16 - Gisell Calisaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde: #8A9A5B;
+            --verde-oscuro: #5D6B45;
+            --perlado: linear-gradient(135deg, #fdfcf0 0%, #ece9e6 50%, #fdfcf0 100%);
+            --negro: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            height: 100vh; overflow: hidden; 
+            background: #050a02; 
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- FONDO MÁGICO Y LUCES --- */
+        .forest-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #1b2e11 0%, #050a02 100%); z-index: -1; }
+        
+        .firefly {
+            position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%;
+            box-shadow: 0 0 10px 2px #e2ff94; animation: magic 6s infinite; opacity: 0; z-index: 5;
+        }
+        @keyframes magic { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 0.8; transform: translateY(-20px); } }
+
+        /* --- PANTALLA INICIAL: EL SOBRE --- */
+        #envelope-wrapper {
+            position: fixed; width: 100%; height: 100%; background: #050a02;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; transition: 1s ease;
+        }
+        .envelope-phrase-top {
+            font-family: 'Great Vibes', cursive; color: #d1d1d1; font-size: 1.7rem;
+            max-width: 360px; text-align: center; margin-bottom: 25px; transition: 0.5s; line-height: 1.1;
+        }
+        .envelope-box { width: 350px; height: 240px; background: var(--verde); position: relative; cursor: pointer; border-radius: 5px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .flap { position: absolute; top: 0; width: 0; height: 0; border-left: 175px solid transparent; border-right: 175px solid transparent; border-top: 130px solid var(--verde-oscuro); transform-origin: top; transition: 0.8s; z-index: 3; }
+        .seal { position: absolute; top: 100px; left: calc(50% - 35px); width: 70px; height: 70px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-family: 'Cinzel Decorative'; font-size: 2rem; color: var(--verde-oscuro); z-index: 4; border: 2px solid var(--verde); }
+
+        /* --- CARTA CONTENEDORA --- */
+        #invitation-frame {
+            display: none; width: 440px; height: 92vh;
+            background: var(--perlado); border-radius: 15px;
+            position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.6);
+            border: 1px solid #d1d1d1; overflow: hidden;
+        }
+
+        /* Enredaderas */
+        .vine { position: absolute; width: 140px; height: 140px; fill: none; stroke: var(--verde); stroke-width: 1.2; opacity: 0.7; z-index: 20; }
+        .v-tl { top: 0; left: 0; }
+        .v-tr { top: 0; right: 0; transform: scaleX(-1); }
+        .v-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+        .v-br { bottom: 0; right: 0; transform: scale(-1); }
+
+        /* Mariposas Verde Balance */
+        .butterfly-svg { 
+            position: absolute; width: 35px; height: 35px; fill: var(--verde); 
+            animation: float-m 5s infinite ease-in-out; opacity: 0.8; z-index: 25; 
+        }
+        @keyframes float-m { 0%, 100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(10px, -15px) rotate(10deg); } }
+
+        /* Navegador Manual */
+        #content-slider { height: 100%; transition: transform 0.8s cubic-bezier(0.6, 0, 0.4, 1); }
+        .section { height: 100%; width: 100%; padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+
+        /* NOMBRE GISELL CON ANIMACIÓN INFINITA */
+        .typing-container { 
+            font-family: 'Great Vibes', cursive; font-size: 4.5rem; color: var(--verde-oscuro); 
+            line-height: 1; min-height: 100px; display: flex; align-items: center;
+        }
+        .cursor { display: inline-block; width: 3px; height: 50px; background-color: var(--verde); margin-left: 5px; animation: blink 0.7s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+        .title-xv { font-family: 'Cinzel Decorative'; font-size: 1.8rem; border-top: 2px solid var(--verde); border-bottom: 2px solid var(--verde); padding: 8px 30px; margin-bottom: 15px; color: var(--negro); }
+        .phrase-main { font-style: italic; font-size: 1.05rem; line-height: 1.5; color: #333; }
+
+        /* CORAZÓN VERDE BALANCE */
+        .heart-btn { font-size: 3.5rem; color: var(--verde); cursor: pointer; animation: heartbeat 1.5s infinite; margin: 15px 0; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        /* CUENTA REGRESIVA */
+        .countdown { display: flex; gap: 12px; margin-top: 15px; }
+        .time-item { background: var(--verde-oscuro); color: white; padding: 15px; border-radius: 8px; min-width: 80px; }
+        .time-item span { display: block; font-size: 1.8rem; font-weight: bold; }
+        .time-item label { font-size: 0.7rem; text-transform: uppercase; }
+
+        /* FLECHAS */
+        .nav-arrows { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 20px; z-index: 100; }
+        .arrow { 
+            background: rgba(255,255,255,0.4); border: 1.5px solid var(--verde); color: var(--verde);
+            width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; font-size: 1.2rem; transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="forest-bg" id="firefly-container"></div>
+
+    <!-- AUDIO VINCULADO A TU ARCHIVO DE WHATSAPP -->
+    <audio id="player" loop>
+        <source src="WhatsApp Audio 2026-03-21 at 23.04.38.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div id="envelope-wrapper">
+        <p class="envelope-phrase-top" id="phrase-env">Hoy florece un nuevo capitulo en mi vida te espero para celebrar mis 16 años y guardar juntos este recuerdopor siempre</p>
+        <div class="envelope-box" onclick="openInvitation()">
+            <div class="flap" id="flap"></div>
+            <div class="seal">G</div>
+            <div style="position:absolute; bottom:20px; width:100%; text-align:center; color:white; font-family:'Cinzel Decorative'; font-size:0.9rem;">TOCA PARA ABRIR</div>
+        </div>
+    </div>
+
+    <div id="invitation-frame">
+        <div class="nav-arrows">
+            <div class="arrow" onclick="goPrev()">▲</div>
+            <div class="arrow" onclick="goNext()">▼</div>
+        </div>
+
+        <!-- Enredaderas -->
+        <svg class="vine v-tl" viewBox="0 0 100 100"><path d="M2,2 Q45,2 45,45 T90,90" stroke="currentColor" fill="none"/></svg>
+        <svg class="vine v-tr" viewBox="0 0 100 100"><path d="M2,2 Q45,2 45,45 T90,90" stroke="currentColor" fill="none"/></svg>
+        <svg class="vine v-bl" viewBox="0 0 100 100"><path d="M2,2 Q45,2 45,45 T90,90" stroke="currentColor" fill="none"/></svg>
+        <svg class="vine v-br" viewBox="0 0 100 100"><path d="M2,2 Q45,2 45,45 T90,90" stroke="currentColor" fill="none"/></svg>
+
+        <!-- Mariposas Verde Balance -->
+        <svg class="butterfly-svg" style="top:12%; left:12%;" viewBox="0 0 50 50"><path d="M25,25 Q10,5 5,20 Q5,35 25,30 Q45,35 45,20 Q40,5 25,25"/></svg>
+        <svg class="butterfly-svg" style="bottom:12%; right:12%;" viewBox="0 0 50 50"><path d="M25,25 Q10,5 5,20 Q5,35 25,30 Q45,35 45,20 Q40,5 25,25"/></svg>
+
+        <div id="content-slider">
+            <!-- PANTALLA 1: NOMBRE GISELL -->
+            <section class="section">
+                <p style="letter-spacing:5px; font-size:1rem; color: var(--negro);">BIENVENIDOS</p>
+                <div class="typing-container">
+                    <span id="type-name"></span><span class="cursor" id="cursor"></span>
+                </div>
+                <div class="heart-btn" onclick="toggleMusic()">❤</div>
+                <p style="font-size:0.9rem; font-weight:700; color:var(--verde-oscuro)">ED SHEERAN</p>
+                <p style="font-size:0.75rem; color: #444; font-style: italic;">Photograph</p>
+            </section>
+
+            <!-- PANTALLA 2: FRASE -->
+            <section class="section">
+                <div class="title-xv">mis XVI años</div>
+                <p class="phrase-main">"Porque esta noche es muy importante para mi, quiero compartirla con las personas que llevo en el corazon. Porque sos una de ellas, quisiera que estes presente en una de las noches mas inolvidables de mi vida."</p>
+            </section>
+
+            <!-- PANTALLA 3: CUENTA REGRESIVA -->
+            <section class="section">
+                <p style="font-weight:700; font-size: 1.2rem; color: var(--negro);">SÁBADO</p>
+                <div style="font-family:'Cinzel Decorative'; font-size:2.2rem; margin: 5px 0; color: var(--negro);">22 MARZO 2026</div>
+                <p style="font-family:'Great Vibes'; font-size:2.8rem; color:var(--verde-oscuro);">faltan...</p>
+                <div class="countdown">
+                    <div class="time-item"><span id="d">00</span><label>Días</label></div>
+                    <div class="time-item"><span id="h">00</span><label>Horas</label></div>
+                    <div class="time-item"><span id="m">00</span><label>Min.</label></div>
+                </div>
+            </section>
+
+            <!-- PANTALLA 4: UBICACIÓN -->
+            <section class="section">
+                <div style="margin-bottom:30px;">
+                    <p style="font-weight:700; letter-spacing:3px; font-size:1.1rem; color:var(--verde-oscuro)">DRESS CODE</p>
+                    <svg style="width:50px; fill:var(--verde); margin: 10px 0;" viewBox="0 0 512 512"><path d="M400 480c-26.5 0-50.6-11.3-67.4-29.4L256 368l-76.6 82.6c-16.8 18.1-40.9 29.4-67.4 29.4-44.2 0-80-35.8-80-80 0-20.9 8.1-40.1 21.4-54.6l96.6-105.4c13.3-14.5 31.8-22.6 51-22.6h12.5c19.3 0 37.7 8.1 51 22.6l96.6 105.4c13.3 14.5 21.4 33.7 21.4 54.6 0 44.2-35.8 80-80 80z"/></svg>
+                    <p style="font-size:1.2rem; color: var(--negro);">Elegante Sport</p>
+                </div>
+                <div>
+                    <p style="font-weight:700; letter-spacing:3px; font-size:1.1rem; color:var(--verde-oscuro)">UBICACIÓN</p>
+                    <p style="font-size: 1.1rem; color: var(--negro); margin-bottom: 20px;">Pasaje 23 de Agosto nro 126<br>Barrio Santa Rosa de Lima</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Pasaje+23+de+Agosto+126+Santa+Rosa+de+Lima+Jujuy" target="_blank" style="display:inline-block; background:var(--verde); color:white; padding:15px 30px; border-radius:50px; text-decoration:none; font-weight:700;">VER UBICACIÓN</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        let currentIdx = 0;
+        const totalScreens = 4;
+
+        // Crear hadas brillantes
+        const container = document.getElementById('firefly-container');
+        for (let i = 0; i < 25; i++) {
+            const f = document.createElement('div');
+            f.className = 'firefly';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.top = Math.random() * 100 + 'vh';
+            f.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(f);
+        }
+
+        function openInvitation() {
+            document.getElementById('phrase-env').style.opacity = '0';
+            document.getElementById('flap').style.transform = 'rotateX(180deg)';
+            
+            setTimeout(() => {
+                document.getElementById('envelope-wrapper').style.opacity = '0';
+                document.getElementById('envelope-wrapper').style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    document.getElementById('envelope-wrapper').style.display = 'none';
+                    document.getElementById('invitation-frame').style.display = 'block';
+                    
+                    // Iniciar animación infinita de escritura
+                    typeWriterLoop();
+                    
+                    startCountdown();
+                }, 800);
+            }, 800);
+        }
+
+        // --- ANIMACIÓN DE ESCRITURA INFINITA ---
+        function typeWriterLoop() {
+            const name = "Gisell";
+            let i = 0;
+            const target = document.getElementById('type-name');
+            
+            function type() {
+                if (i < name.length) {
+                    target.innerHTML += name.charAt(i);
+                    i++;
+                    setTimeout(type, 300);
+                } else {
+                    // Espera 2 segundos cuando termina y vuelve a empezar
+                    setTimeout(() => {
+                        target.innerHTML = "";
+                        i = 0;
+                        type();
+                    }, 2000);
+                }
+            }
+            type();
+        }
+
+        function goNext() { if (currentIdx < totalScreens - 1) { currentIdx++; updateSlider(); } }
+        function goPrev() { if (currentIdx > 0) { currentIdx--; updateSlider(); } }
+        function updateSlider() { document.getElementById('content-slider').style.transform = `translateY(-${currentIdx * 100}%)`; }
+
+        function toggleMusic() {
+            const p = document.getElementById('player');
+            const h = document.querySelector('.heart-btn');
+            if (p.paused) { p.play(); h.style.color = "#a2b56e"; }
+            else { p.pause(); h.style.color = "#8A9A5B"; }
+        }
+
+        function startCountdown() {
+            const target = new Date('March 22, 2026 22:00:00').getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const d = target - now;
+                if (d < 0) return;
+                document.getElementById('d').innerText = Math.floor(d / (1000 * 60 * 60 * 24));
+                document.getElementById('h').innerText = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('m').innerText = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
